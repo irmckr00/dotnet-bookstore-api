@@ -1,0 +1,88 @@
+﻿@model BookStore.Models.Cart
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - BookStore</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        .cart-container {
+            padding: 20px;
+        }
+
+        .cart-item {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-header {
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-details {
+            margin-bottom: 10px;
+        }
+
+        .purchase-button {
+            background-color: #0C9CED;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 1.2em;
+        }
+
+            .purchase-button:hover {
+                background-color: #007bbd;
+            }
+
+        .total-amount {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container cart-container">
+        <h1>Your Cart</h1>
+
+        @if (Model.CartItem == null || !Model.CartItem.Any())
+        {
+            <p>Your cart is empty.</p>
+        }
+        else
+        {
+            <div>
+                @foreach (var item in Model.CartItem)
+                {
+                    <div class="cart-item">
+                        <div class="cart-item-header">
+                            @item.Product.Title
+                        </div>
+                        <div class="cart-item-details">
+                            Price: @item.Product.Price.ToString("C")<br />
+                            Quantity: @item.Quantity<br />
+                            Total for this item: @(item.Product.Price * item.Quantity)
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="total-amount">
+                Total Cost: @(Model.CartItem.Sum(ci => ci.Product.Price * ci.Quantity))
+            </div>
+
+            <form asp-action="Purchase" method="post">
+                <button type="submit" class="purchase-button">Purchase</button>
+            </form>
+        }
+    </div>
+</body>
+</html>

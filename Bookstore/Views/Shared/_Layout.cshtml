@@ -1,0 +1,176 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - BookStore</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/BookStore.styles.css" asp-append-version="true" />
+    <script src="~/js/site.js"></script>
+    <style>
+        .x {
+            position: absolute;
+            top: 13px;
+            right: 100px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0 10px; /* Adjust padding as needed */
+        }
+
+            .x:hover {
+                color: #ccc;
+            }
+
+        .cart-btn {
+            position: absolute;
+            top: 13px;
+            right: 16px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0 10px; /* Adjust padding as needed */
+        }
+        .cart-btn:hover {
+            color: #ccc;
+        }
+
+        header {
+            background-color: #b8b8b8;
+            width: 100%;
+            height: 70px;
+            color: #6e441d;
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            text-align: center;
+        }
+
+        .navbar {
+            position: fixed;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+            top: 85px;
+            height: 45px;
+            background-color: #6e441d;
+            width: 100%;
+            
+        }
+
+        .nav-links {
+            list-style-type: none;
+            display: flex;
+            margin-right: 15px; 
+        }
+
+        .nav-links li {
+                margin-left: 15px; 
+            }
+
+        .nav-links li a {
+                    color: #fff;
+                    text-decoration: none;
+                    font-size: 1rem;
+                }
+
+        .nav-links li a:hover {
+                        color: #ccc;
+                  }
+
+        .sidebar {
+            height: 100vh;
+            width: 200px;
+            background-color: #875f3a;
+            position: fixed;
+            top: 130px;
+            left: 0;
+            padding-top: 10px;
+        }
+
+            .sidebar a {
+                display: block;
+                color: black;
+                padding: 16px;
+                text-decoration: none;
+            }
+
+                /* Links on mouse-over */
+             .sidebar a:hover:not(.active) {
+                    background-color: #555;
+                    color: white;
+                }
+
+        .content {
+            margin-left: 200px;
+            margin-top: 50px;
+            padding: 20px;
+        }
+
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Book Store</h1>
+    </header>
+
+    <div class="navbar">
+        <ul class="nav-links">
+
+
+            <li><a href="/">Home</a></li>
+            
+            @if (User.Identity.IsAuthenticated)
+            {
+                if (User.IsInRole("Admin"))
+                {
+                    <li>
+                        <a asp-controller="Product" asp-action="Admin">Admin Dashboard</a>
+                    </li>
+                }
+            }
+            <a href="@Url.Action("Index", "Cart")">View Cart</a>
+
+
+            @if (User.Identity.IsAuthenticated)
+            {
+                <button class="x" onclick="window.location.href='/Account/Logout'">Logout</button>
+            }
+            else
+            {
+
+                <button class="x" onclick="window.location.href='/Account/Login'">Login</button>
+
+            }
+
+        </ul>
+
+    </div>
+    <div class="sidebar">
+        <a class="sidetitle">Categories</a>
+        <a href="@Url.Action("Category", "Product", new { category = "Fantasy" })">Fantasy</a>
+        <a href="@Url.Action("Category", "Product", new { category = "Historical fiction" })">Historical fiction</a>
+        <a href="@Url.Action("Category", "Product", new { category = "Horror" })">Horror</a>
+        <a href="@Url.Action("Category", "Product", new { category = "Science Fiction" })">Science Fiction</a>
+    </div>
+
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

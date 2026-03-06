@@ -1,0 +1,146 @@
+﻿@model BookStore.Models.Products
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <title>Book Management</title>
+    <style>
+        .ad {
+            margin-left: 20px;
+            margin-top: 100px;
+        }
+
+        h2 {
+            
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        form {
+            margin-bottom: 20px;
+            max-width: 600px;
+            display: none;
+        }
+
+        input[type="text"], input[type="number"], textarea {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+
+        input[type="submit"], button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function toggleForm(formId) {
+            var form = document.getElementById(formId);
+            form.style.display = form.style.display === "none" ? "block" : "none";
+        }
+    </script>
+</head>
+<body>
+
+    <div class="ad">
+        <h2 onclick="toggleForm('addBookForm')">Add New Book ▼</h2>
+        <form id="addBookForm" action="/Product/AddBook" method="post" enctype="multipart/form-data">
+
+                <div class="form-group">
+                    <label asp-for="Title" class="control-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Author" class="control-label"></label>
+                    <input asp-for="Author" class="form-control" />
+                    <span asp-validation-for="Author" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Category" class="control-label"></label>
+                    <input asp-for="Category" class="form-control" />
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Price" class="control-label"></label>
+                    <input asp-for="Price" class="form-control" />
+                    <span asp-validation-for="Price" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Stock" class="control-label"></label>
+                    <input asp-for="Stock" class="form-control" />
+                    <span asp-validation-for="Stock" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label>Book Image</label>
+                    <input type="file" name="ImageFile" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <input type="submit" value="Create" class="btn btn-primary" />
+                </div>
+            </form>
+        
+
+        <h2 onclick="toggleForm('removeBookForm')">Remove Book ▼</h2>
+        <form id="removeBookForm" action="/Product/RemoveBook" method="post">
+            <div class="form-group">
+                <label asp-for="Product_Id" class="control-label"></label>
+                <input asp-for="Product_Id" class="form-control" />
+                <span asp-validation-for="Product_Id" class="text-danger"></span>
+            </div>
+            <input type="submit" value="Remove Book">
+        </form>
+
+      
+        <h2 onclick="toggleForm('updateBookForm')">Update Book Information ▼</h2>
+        <form id="updateBookForm" asp-action="UpdateBook" method="post">
+            <div class="form-group">
+                <label asp-for="Product_Id" class="control-label"></label>
+                <input asp-for="Product_Id" class="form-control" />
+                <span asp-validation-for="Product_Id" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">New Title</label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">New Author</label>
+                <input asp-for="Author" class="form-control" />
+                <span asp-validation-for="Author" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">New Category</label>
+                <input asp-for="Category" class="form-control" />
+                <span asp-validation-for="Category" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">New Price</label>
+                <input asp-for="Price" class="form-control" />
+                <span asp-validation-for="Price" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="control-label">New Stock</label>
+                <input asp-for="Stock" class="form-control" />
+                <span asp-validation-for="Stock" class="text-danger"></span>
+            </div>
+            <input type="submit" value="Update" class="btn btn-primary" />
+        </form>
+
+        <h2 onclick="toggleForm('updateImageForm')">Update Image ▼</h2>
+        <form id="updateImageForm" asp-action="UpdateImage" enctype="multipart/form-data" method="post">
+            <input type="text" name="Name" placeholder="Product Name" required />
+            <input type="text" name="Author" placeholder="Author" required />
+            <input type="file" name="ImageFile" required />
+            <button type="submit">Update Image</button>
+        </form>
+    </div>
+</body>
+</html>
+
